@@ -1,6 +1,6 @@
 
 import { useEffect, useId, useRef, useState } from "react";
-import type { MouseEvent as EventoDeMouse } from "react";
+import type { PointerEvent as EventoDePonteiro } from "react";
 
 import type { Personalidade } from "../../domain/entities/Personalidade";
 import { TopicosPerfil } from "./TopicosPerfil";
@@ -8,6 +8,10 @@ import type { ReferenciaAtiva } from "./TopicosPerfil";
 
 import "../styles/carta.css";
 
+/**
+ * Intervalo, em milissegundos, aguardado antes de rolar até os tópicos
+ * complementares após a abertura do acordeão.
+ */
 const ATRASO_ROLAGEM_MS = 380;
 
 interface CartaPerfilProps {
@@ -16,6 +20,19 @@ interface CartaPerfilProps {
     imagemVerso: string;
 }
 
+/**
+ * Apresenta a carta correspondente ao perfil identificado no resultado.
+ *
+ * Controla a alternância entre as faces da carta, permitindo interações
+ * por mouse e toque .
+ *
+ * Também gerencia a abertura dos tópicos complementares, a exibição
+ * de referências associadas e os comportamentos de acessibilidade.
+ *
+ * @param perfil Dados do perfil, incluindo descrição e detalhes complementares.
+ * @param imagemFrente Imagem utilizada na face frontal da carta.
+ * @param imagemVerso Imagem utilizada na face posterior da carta.
+ */
 export function CartaPerfil({
     perfil,
     imagemFrente,
@@ -32,21 +49,26 @@ export function CartaPerfil({
     const painelAberto = virada && acordeaoAberto;
     const balaoAberto = referenciaAtiva !== null;
 
-    // Vira automaticamente quando o mouse entra na carta.
-    function aoEntrar() {
+    // Inverte a carta automaticamente quando o ponteiro do mouse entra na área.
+    function aoEntrar(evento: EventoDePonteiro<HTMLElement>) {
+        if (evento.pointerType !== "mouse") return;
+
         setVirada(true);
     }
 
     // Retorna à frente quando o mouse sai da carta.
-    function aoSair() {
+    function aoSair(evento: EventoDePonteiro<HTMLElement>) {
+        if (evento.pointerType !== "mouse") return;
+
         setVirada(false);
         setAcordeaoAberto(false);
         setReferenciaAtiva(null);
     }
 
-    // Alternativa para dispositivos com tela sensível ao toque.
-    function aoTocarNaCarta(evento: EventoDeMouse<HTMLElement>) {
-        if (window.matchMedia("(hover: hover)").matches) {
+    // Alterna a face da carta em dispositivos com interação por toque,
+    // ignorando interações com botões e seleções de texto.
+    function aoTocarNaCarta(evento: EventoDePonteiro<HTMLElement>) {
+        if (evento.pointerType === "mouse") {
             return;
         }
 
@@ -60,12 +82,6 @@ export function CartaPerfil({
             return;
         }
 
-        setVirada((atual) => !atual);
-        setReferenciaAtiva(null);
-    }
-
-    // Abre a carta pelo teclado.
-    function virarPeloTeclado() {
         setVirada((atual) => !atual);
         setReferenciaAtiva(null);
     }
@@ -88,7 +104,8 @@ export function CartaPerfil({
         return () => window.clearTimeout(temporizador);
     }, [painelAberto]);
 
-    // Fecha os balões ao clicar fora ou pressionar Esc.
+    // Gerencia o fechamento das referências ativas por clique externo ou
+    // pressionamento da tecla Esc.
     useEffect(() => {
         if (!balaoAberto) return;
 
@@ -128,11 +145,19 @@ export function CartaPerfil({
         setReferenciaAtiva(null);
     }
 
+    /**
+     * Alterna a referência bibliográfica ativa.
+     *
+     * Fecha o balão quando a expressão selecionada já está aberta
+     * ou atualiza a referência quando uma nova expressão é selecionada.
+     *
+     * @param nova Referência associada à expressão selecionada.
+     */
     function alternarReferencia(nova: ReferenciaAtiva) {
         setReferenciaAtiva((atual) =>
             atual &&
-            atual.topico === nova.topico &&
-            atual.trecho === nova.trecho
+                atual.topico === nova.topico &&
+                atual.trecho === nova.trecho
                 ? null
                 : nova,
         );
@@ -142,14 +167,14 @@ export function CartaPerfil({
         <article
             className="carta"
             aria-label={perfil.titulo}
-            onMouseEnter={aoEntrar}
-            onMouseLeave={aoSair}
+            onPointerEnter={aoEntrar}
+            onPointerLeave={aoSair}
         >
             <div className="carta-palco">
                 <div className="carta-giro" data-virada={virada}>
                     <div
                         className="carta-face carta-frente"
-                        onClick={aoTocarNaCarta}
+                        onPointerUp={aoTocarNaCarta}
                         inert={virada}
                         aria-hidden={virada}
                     >
@@ -165,11 +190,36 @@ export function CartaPerfil({
                                 {perfil.titulo}
                             </div>
                         )}
+
+                        {!virada && (
+                            <div
+                                className="carta-mao"
+                                aria-hidden="true"
+                            >
+                                <svg
+                                    className="mao-apontando"
+                                    viewBox="0 0 24 24"
+                                    focusable="false"
+                                >
+                                    <circle
+                                        className="mao-onda"
+                                        cx="12"
+                                        cy="12"
+                                        r="9"
+                                    />
+
+                                    <path
+                                        className="mao-preenchimento"
+                                        d="M12 2a2 2 0 0 0-2 2v8.2l-1.3-1.3a2 2 0 0 0-2.8 2.8l4.5 4.5a4 4 0 0 0 2.8 1.2h1.3a4 4 0 0 0 4-4V9a2 2 0 0 0-4 0V4a2 2 0 0 0-2-2Z"
+                                    />
+                                </svg>
+                            </div>
+                        )}
                     </div>
 
                     <div
                         className="carta-face carta-verso"
-                        onClick={aoTocarNaCarta}
+                        onPointerUp={aoTocarNaCarta}
                         inert={!virada}
                         aria-hidden={!virada}
                     >
@@ -211,21 +261,6 @@ export function CartaPerfil({
                         </div>
                     </div>
                 </div>
-
-                <button
-                    type="button"
-                    className="carta-virar"
-                    onClick={virarPeloTeclado}
-                    aria-label={`Virar carta: ${perfil.titulo}`}
-                >
-                    Virar carta
-                    <span className="carta-oculto">
-                        {" "}— {perfil.titulo}:{" "}
-                        {virada
-                            ? "ver a frente"
-                            : "ler sobre o seu perfil"}
-                    </span>
-                </button>
             </div>
 
             <div

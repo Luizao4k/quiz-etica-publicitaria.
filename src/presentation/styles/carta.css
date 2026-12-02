@@ -31,6 +31,7 @@
   position: absolute;
   inset: 0;
   overflow: hidden;
+  touch-action: manipulation;
   /* Raio dos cantos das imagens das cartas (cerca de 7,7% da largura). */
   border-radius: 33px;
   border-radius: 7.9cqw;
@@ -75,6 +76,7 @@
   pointer-events: none;
   filter: drop-shadow(0 3px 5px rgb(0 0 0 / 45%));
   animation: carta-mao-toque 1.8s ease-in-out infinite;
+  display: none;
 }
 
 .mao-apontando {
@@ -106,6 +108,7 @@
 }
 
 @keyframes carta-mao-toque {
+
   0%,
   100% {
     transform: translate(0, 0);
@@ -125,6 +128,7 @@
 }
 
 @keyframes mao-onda {
+
   0%,
   50% {
     opacity: 0;
@@ -178,8 +182,7 @@
 .carta-descricao {
   flex-shrink: 0;
   margin: 0;
-  font-size: 13px;
-  font-size: max(12.5px, 4cqw);
+  font-size: clamp(15px, 4.5cqw, 19px);
   line-height: 1.55;
   overflow-wrap: anywhere;
 }
@@ -263,8 +266,7 @@
   }
 
   .carta-descricao {
-    font-size: 12px;
-    font-size: max(12px, 4cqw);
+    font-size: 14px;
     line-height: 1.45;
   }
 
@@ -276,33 +278,19 @@
   }
 }
 
-/* Controle de virar para teclado e leitores de tela: só aparece ao receber foco. */
-.carta-virar {
-  position: absolute;
-  bottom: 4cqw;
-  left: 50%;
-  z-index: 3;
-  padding: 2cqw 5cqw;
-  border: 0;
-  border-radius: 999px;
-  background: #ee8222;
-  color: #312964;
-  font: inherit;
-  font-size: 12px;
-  font-size: max(12px, 3.4cqw);
-  font-weight: 700;
-  white-space: nowrap;
-  opacity: 0;
-  pointer-events: none;
-  transform: translateX(-50%);
+.topico-texto {
+  margin: 0;
+  font-size: clamp(15px, 1.2vw, 17px);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
 }
 
-.carta-virar:focus-visible {
-  outline: 3px solid #fff;
-  outline-offset: 2px;
-  opacity: 1;
+@media (max-width: 768px) {
+  .topico-texto {
+    font-size: 14px;
+    line-height: 1.5;
+  }
 }
-
 .carta-oculto {
   position: absolute;
   width: 1px;
@@ -380,12 +368,6 @@
   font-weight: 700;
 }
 
-.topico-texto {
-  margin: 0;
-  font-size: 15px;
-  line-height: 1.65;
-  overflow-wrap: anywhere;
-}
 
 /* Expressões com referência teórica: destacadas e acionáveis. */
 .expressao {
@@ -457,7 +439,7 @@
   list-style: disc;
 }
 
-.balao-obras li + li {
+.balao-obras li+li {
   margin-top: 6px;
 }
 
@@ -489,13 +471,10 @@
   .topico {
     gap: 10px;
   }
-
-  .topico-texto {
-    font-size: 14.5px;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   .carta-giro,
   .carta-leia-mais,
   .carta-leia-mais-seta,
@@ -508,5 +487,13 @@
   .mao-onda,
   .balao {
     animation: none;
+  }
+}
+
+/* Indicador de toque: somente celulares e tablets. */
+@media (hover: none),
+(pointer: coarse) {
+  .carta-mao {
+    display: block;
   }
 }

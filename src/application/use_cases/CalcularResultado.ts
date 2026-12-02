@@ -20,31 +20,56 @@ export interface ResultadoQuiz {
 }
 
 /**
- * Situações que possuem pontuação ponderada.
+ * A — Arco e Flecha
+ * B — Espelho
+ * C — Balança
+ * D — Espada
  */
-const SITUACOES_PONDERADAS = new Set([
-  "s8",
-  "s10",
-  "s11",
-]);
 
 /**
  * Perfis que recebem 2 pontos nas situações ponderadas.
+ * Questões ponderadas:
+ *{6, 8, 13}
+ *Favorecer as alternativas:
+ *{"B", "D"}
+ *Questões ponderadas:
+ *{1, 3}
+ *Favorecer a alternativa:
+ *{"A"}
  */
-const PERFIS_PONDERADOS = new Set([
-  "ESPELHO",
-  "ESPADA",
-]);
+const PERFIS_PONDERADOS: Record<string, Set<string>> = {
+  s6: new Set(["ESPELHO", "ESPADA"]),
+  s8: new Set(["ESPELHO", "ESPADA"]),
+  s13: new Set(["ESPELHO", "ESPADA"]),
+  s1: new Set(["ARCO_E_FLECHA"]),
+  s3: new Set(["ARCO_E_FLECHA"]),
+};
 
 /**
  * Regras de desempate.
+ * Empate duplo:
+ *("A", "B"): "A",
+ *("A", "C"): "C",
+ *("A", "D"): "A",
+ *("B", "C"): "B",
+ *("B", "D"): "C",
+ *("C", "D"): "D",
+ *Empate triplo:
+ *("A", "B", "C"): "C",
+ *("A", "B", "D"): "C",
+ *("A", "C", "D"): "C",
+ *("B", "C", "D"): "D",
+ *Empate quádruplo:
+ *("A", "B", "C", "D"): "C"
+
  */
 const REGRAS_DESEMPATE: Record<string, string> = {
   // Empates duplos
   "ARCO_E_FLECHA|ESPELHO": "ARCO_E_FLECHA",
   "ARCO_E_FLECHA|BALANCA": "BALANCA",
-  "ARCO_E_FLECHA|ESPADA": "BALANCA",
-  "BALANCA|ESPELHO": "BALANCA",
+  "ARCO_E_FLECHA|ESPADA": "ARCO_E_FLECHA",
+
+  "BALANCA|ESPELHO": "ESPELHO",
   "ESPADA|ESPELHO": "BALANCA",
   "BALANCA|ESPADA": "ESPADA",
 
@@ -61,9 +86,11 @@ const REGRAS_DESEMPATE: Record<string, string> = {
 /**
  * Calcula as indicações recebidas por cada personalidade.
  *
- * Situações s8, s10 e s11:
- * - BALANCA e ESPADA recebem 2 pontos.
- * - ARCO_E_FLECHA e ESPELHO recebem 1 ponto.
+ * Questões s6, s8 e s13:
+ * - ESPELHO e ESPADA recebem 2 pontos.
+ *
+ * Questões s1 e s3:
+ * - ARCO_E_FLECHA recebe 2 pontos.
  *
  * Demais situações:
  * - Todos os perfis recebem 1 ponto.
@@ -143,15 +170,11 @@ export class CalcularResultado {
         );
       }
 
-      const situacaoPonderada =
-        SITUACOES_PONDERADAS.has(registro.situacaoId);
-
-      const perfilPonderado =
-        PERFIS_PONDERADOS.has(registro.opcao.perfilAlvo);
+      const perfisPonderados =
+        PERFIS_PONDERADOS[registro.situacaoId];
 
       const pontos =
-        situacaoPonderada && perfilPonderado ? 2 : 1;
-
+        perfisPonderados?.has(registro.opcao.perfilAlvo) ? 2 : 1;
       contagem.set(
         registro.opcao.perfilAlvo,
         pontuacaoAtual + pontos,

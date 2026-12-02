@@ -1,8 +1,11 @@
+
 import { Fragment, useEffect, useId, useRef } from "react";
-import type { CSSProperties, KeyboardEvent, MouseEvent } from "react";
+import type { KeyboardEvent, MouseEvent } from "react";
 
 import type { Detalhe } from "../../domain/entities/Detalhe";
 import type { Referencia } from "../../domain/entities/Referencia";
+
+import { BalaoReferencias } from "./BalaoReferencias";
 
 /**
  * Expressão destacada cujo balão de referências está aberto.
@@ -25,17 +28,29 @@ interface TopicosPerfilProps {
 }
 
 /**
- * Lista os tópicos complementares de um perfil.
+ * Apresenta os tópicos complementares de um perfil.
  *
- * As expressões que possuem referência teórica aparecem destacadas. Ao acioná-las,
- * um balão com as obras de referência é exibido logo abaixo do tópico.
+ * Percorre os detalhes do perfil, destacando expressões que possuem
+ * referências teóricas associadas.
+ *
+ * Permite consultar as obras por meio de interações com mouse,
+ * toque e teclado, mantendo o controle da referência ativa
+ * compartilhado com o componente pai.
+ *
+ * @param detalhes Tópicos e respectivos trechos textuais do perfil.
+ * @param ativa Expressão cuja referência está atualmente aberta.
+ * @param onAlternar Callback para atualizar a referência ativa.
  */
-export function TopicosPerfil({ detalhes, ativa, onAlternar }: TopicosPerfilProps) {
+export function TopicosPerfil({
+    detalhes,
+    ativa,
+    onAlternar,
+}: TopicosPerfilProps) {
     const idBalao = useId();
     const balao = useRef<HTMLDivElement>(null);
     const chaveAtiva = ativa ? `${ativa.topico}-${ativa.trecho}` : null;
 
-    // Se o balão abrir fora da tela (expressão perto do rodapé), rola só o necessário para mostrá-lo.
+    // Rola até o balão quando ele abre, caso esteja parcialmente fora da tela.
     useEffect(() => {
         if (chaveAtiva === null) {
             return;
@@ -63,7 +78,7 @@ export function TopicosPerfil({ detalhes, ativa, onAlternar }: TopicosPerfilProp
             expressao.getClientRects()[0] ?? expressao.getBoundingClientRect();
         const retanguloTexto = texto?.getBoundingClientRect();
 
-        // A seta aponta para o centro da expressão (na primeira linha, se ela quebrar).
+        // A seta aponta para o centro da expressão, considerando sua primeira linha.
         const setaX = retanguloTexto
             ? Math.min(
                 Math.max(
@@ -79,7 +94,6 @@ export function TopicosPerfil({ detalhes, ativa, onAlternar }: TopicosPerfilProp
         onAlternar({ topico, trecho, referencia, setaX });
     }
 
-
     function aoPassarMouse(
         evento: MouseEvent<HTMLElement>,
         topico: number,
@@ -93,12 +107,13 @@ export function TopicosPerfil({ detalhes, ativa, onAlternar }: TopicosPerfilProp
         acionar(evento, topico, trecho, referencia);
     }
 
-
     return (
         <ol className="topicos" role="list">
             {detalhes.map((detalhe, indiceTopico) => {
                 const ativaNoTopico =
-                    ativa !== null && ativa.topico === indiceTopico ? ativa : null;
+                    ativa !== null && ativa.topico === indiceTopico
+                        ? ativa
+                        : null;
 
                 return (
                     <li className="topico" key={indiceTopico}>
@@ -130,7 +145,9 @@ export function TopicosPerfil({ detalhes, ativa, onAlternar }: TopicosPerfilProp
                                             tabIndex={0}
                                             data-expressao=""
                                             aria-expanded={aberta}
-                                            aria-controls={aberta ? idBalao : undefined}
+                                            aria-controls={
+                                                aberta ? idBalao : undefined
+                                            }
                                             onMouseEnter={(evento) =>
                                                 aoPassarMouse(
                                                     evento,
@@ -140,7 +157,11 @@ export function TopicosPerfil({ detalhes, ativa, onAlternar }: TopicosPerfilProp
                                                 )
                                             }
                                             onMouseLeave={() => {
-                                                if (window.matchMedia("(hover: hover)").matches) {
+                                                if (
+                                                    window.matchMedia(
+                                                        "(hover: hover)",
+                                                    ).matches
+                                                ) {
                                                     onAlternar({
                                                         topico: indiceTopico,
                                                         trecho: indiceTrecho,
@@ -150,7 +171,11 @@ export function TopicosPerfil({ detalhes, ativa, onAlternar }: TopicosPerfilProp
                                                 }
                                             }}
                                             onClick={(evento) => {
-                                                if (!window.matchMedia("(hover: hover)").matches) {
+                                                if (
+                                                    !window.matchMedia(
+                                                        "(hover: hover)",
+                                                    ).matches
+                                                ) {
                                                     acionar(
                                                         evento,
                                                         indiceTopico,
@@ -159,11 +184,18 @@ export function TopicosPerfil({ detalhes, ativa, onAlternar }: TopicosPerfilProp
                                                     );
                                                 }
                                             }}
-
                                             onKeyDown={(evento) => {
-                                                if (evento.key === "Enter" || evento.key === " ") {
+                                                if (
+                                                    evento.key === "Enter" ||
+                                                    evento.key === " "
+                                                ) {
                                                     evento.preventDefault();
-                                                    acionar(evento, indiceTopico, indiceTrecho, referencia);
+                                                    acionar(
+                                                        evento,
+                                                        indiceTopico,
+                                                        indiceTrecho,
+                                                        referencia,
+                                                    );
                                                 }
                                             }}
                                         >
@@ -174,33 +206,12 @@ export function TopicosPerfil({ detalhes, ativa, onAlternar }: TopicosPerfilProp
                             </p>
 
                             {ativaNoTopico && (
-                                <div
-                                    ref={balao}
-                                    className="balao"
+                                <BalaoReferencias
+                                    referencia={ativaNoTopico.referencia}
+                                    setaX={ativaNoTopico.setaX}
                                     id={idBalao}
-                                    role="note"
-                                    data-balao=""
-                                    style={
-                                        {
-                                            "--seta-x": `${ativaNoTopico.setaX}px`,
-                                        } as CSSProperties
-                                    }
-                                >
-                                    <p className="balao-titulo">
-                                        {ativaNoTopico.referencia.obras.length > 1
-                                            ? "Referências"
-                                            : "Referência"}
-                                    </p>
-
-                                    <ul className="balao-obras">
-                                        {ativaNoTopico.referencia.obras.map((obra) => (
-                                            <li key={`${obra.autor}-${obra.titulo}`}>
-                                                <span className="balao-autor">{obra.autor}.</span>{" "}
-                                                <cite>{obra.titulo}</cite>.
-                                            </li>
-                                        ))}
-                                    </ul>
-                                </div>
+                                    refElemento={balao}
+                                />
                             )}
                         </div>
                     </li>

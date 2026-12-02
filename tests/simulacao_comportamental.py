@@ -25,6 +25,36 @@ from configuracao_quiz import (
     validar_configuracao,
 )
 
+"""
+Calibragem comportamental por questão
+Primeiro, observe esta estrutura:
+PROB_PERFIL_A = [    [0.55, 0.15, 0.25, 0.05],    [0.50, 0.10, 0.35, 0.05],    [0.55, 0.20, 0.20, 0.05],    ...]
+
+
+
+Cada linha representa uma questão do quiz.
+
+Cada número representa a probabilidade de uma pessoa daquele perfil escolher determinada alternativa.
+
+A ordem é sempre:
+Posição	Alternativa	Significado
+1º número	A	Probabilidade de escolher A
+2º número	B	Probabilidade de escolher B
+3º número	C	Probabilidade de escolher C
+4º número	D	Probabilidade de escolher D
+
+Por exemplo:
+[0.55, 0.15, 0.25, 0.05]
+
+
+
+Significa que, para a primeira questão, uma pessoa simulada com o Perfil A tem:
+- 55% de chance de escolher A.
+- 15% de chance de escolher B.
+- 25% de chance de escolher C.
+- 5% de chance de escolher D.
+"""
+
 
 # =====================================================================
 # 1. CALIBRAGEM COMPORTAMENTAL POR QUESTÃO

@@ -37,7 +37,7 @@ ALTERNATIVAS_PONDERADAS = {"B", "D"}
 
 PESO_NORMAL = 1
 
-PESO_ESPECIAL = 2
+PESO_ESPECIAL = 1
 
 
 # =====================================================================

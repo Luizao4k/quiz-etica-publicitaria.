@@ -7,6 +7,11 @@ interface InicioPageProps {
 
 /**
  * Apresenta a tela inicial do questionário.
+ *
+ * Exibe a arte de abertura e disponibiliza a ação para iniciar
+ * a experiência por meio do botão de início.
+ *
+ * @param onIniciar Callback executado ao iniciar o questionário.
  */
 export function InicioPage({ onIniciar }: InicioPageProps) {
   return (

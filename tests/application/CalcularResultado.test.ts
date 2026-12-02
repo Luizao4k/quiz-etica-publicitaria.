@@ -120,8 +120,8 @@ describe("CalcularResultado", () => {
         (item) => item.personalidade.id === "ARCO_E_FLECHA",
       );
 
-      expect(pontuacaoArco?.indicacoes).toBe(13);
-      expect(resultado.maiorPontuacao).toBe(13);
+      expect(pontuacaoArco?.indicacoes).toBe(15);
+      expect(resultado.maiorPontuacao).toBe(15);
     });
 
     it("deve atribuir 2 pontos a ESPELHO nas situações ponderadas", () => {
@@ -180,67 +180,67 @@ describe("CalcularResultado", () => {
       empatados: string[];
       vencedor: string;
     }[] = [
-      {
-        descricao: "empate A + B deve escolher A",
-        empatados: ["ARCO_E_FLECHA", "ESPELHO"],
-        vencedor: "ARCO_E_FLECHA",
-      },
-      {
-        descricao: "empate A + C deve escolher C",
-        empatados: ["ARCO_E_FLECHA", "BALANCA"],
-        vencedor: "BALANCA",
-      },
-      {
-        descricao: "empate A + D deve escolher C",
-        empatados: ["ARCO_E_FLECHA", "ESPADA"],
-        vencedor: "BALANCA",
-      },
-      {
-        descricao: "empate B + C deve escolher C",
-        empatados: ["ESPELHO", "BALANCA"],
-        vencedor: "BALANCA",
-      },
-      {
-        descricao: "empate B + D deve escolher C",
-        empatados: ["ESPELHO", "ESPADA"],
-        vencedor: "BALANCA",
-      },
-      {
-        descricao: "empate C + D deve escolher D",
-        empatados: ["BALANCA", "ESPADA"],
-        vencedor: "ESPADA",
-      },
-      {
-        descricao: "empate A + B + C deve escolher C",
-        empatados: ["ARCO_E_FLECHA", "ESPELHO", "BALANCA"],
-        vencedor: "BALANCA",
-      },
-      {
-        descricao: "empate A + B + D deve escolher C",
-        empatados: ["ARCO_E_FLECHA", "ESPELHO", "ESPADA"],
-        vencedor: "BALANCA",
-      },
-      {
-        descricao: "empate A + C + D deve escolher C",
-        empatados: ["ARCO_E_FLECHA", "BALANCA", "ESPADA"],
-        vencedor: "BALANCA",
-      },
-      {
-        descricao: "empate B + C + D deve escolher D",
-        empatados: ["ESPELHO", "BALANCA", "ESPADA"],
-        vencedor: "ESPADA",
-      },
-      {
-        descricao: "empate A + B + C + D deve escolher C",
-        empatados: [
-          "ARCO_E_FLECHA",
-          "ESPELHO",
-          "BALANCA",
-          "ESPADA",
-        ],
-        vencedor: "BALANCA",
-      },
-    ];
+        {
+          descricao: "empate A + B deve escolher A",
+          empatados: ["ARCO_E_FLECHA", "ESPELHO"],
+          vencedor: "ARCO_E_FLECHA",
+        },
+        {
+          descricao: "empate A + C deve escolher C",
+          empatados: ["ARCO_E_FLECHA", "BALANCA"],
+          vencedor: "BALANCA",
+        },
+        {
+          descricao: "empate A + D deve escolher A",
+          empatados: ["ARCO_E_FLECHA", "ESPADA"],
+          vencedor: "ARCO_E_FLECHA",
+        },
+        {
+          descricao: "empate B + C deve escolher B",
+          empatados: ["ESPELHO", "BALANCA"],
+          vencedor: "ESPELHO",
+        },
+        {
+          descricao: "empate B + D deve escolher C",
+          empatados: ["ESPELHO", "ESPADA"],
+          vencedor: "BALANCA",
+        },
+        {
+          descricao: "empate C + D deve escolher D",
+          empatados: ["BALANCA", "ESPADA"],
+          vencedor: "ESPADA",
+        },
+        {
+          descricao: "empate A + B + C deve escolher C",
+          empatados: ["ARCO_E_FLECHA", "ESPELHO", "BALANCA"],
+          vencedor: "BALANCA",
+        },
+        {
+          descricao: "empate A + B + D deve escolher C",
+          empatados: ["ARCO_E_FLECHA", "ESPELHO", "ESPADA"],
+          vencedor: "BALANCA",
+        },
+        {
+          descricao: "empate A + C + D deve escolher C",
+          empatados: ["ARCO_E_FLECHA", "BALANCA", "ESPADA"],
+          vencedor: "BALANCA",
+        },
+        {
+          descricao: "empate B + C + D deve escolher D",
+          empatados: ["ESPELHO", "BALANCA", "ESPADA"],
+          vencedor: "ESPADA",
+        },
+        {
+          descricao: "empate A + B + C + D deve escolher C",
+          empatados: [
+            "ARCO_E_FLECHA",
+            "ESPELHO",
+            "BALANCA",
+            "ESPADA",
+          ],
+          vencedor: "BALANCA",
+        },
+      ];
 
     it.each(casosDesempate)(
       "$descricao",

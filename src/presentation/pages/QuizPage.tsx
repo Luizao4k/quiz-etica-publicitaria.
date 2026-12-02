@@ -20,7 +20,11 @@ interface QuizPageProps {
 }
 
 /**
- * Texto anunciado por leitores de tela quando a resposta é registrada.
+ * Retorna a mensagem de confirmação anunciada por leitores de tela
+ * após o registro de uma resposta.
+ *
+ * @param ultimaSituacao Indica se a situação respondida é a última do quiz.
+ * @returns Mensagem correspondente à próxima ação da navegação.
  */
 function mensagemDeConfirmacao(ultimaSituacao: boolean): string {
     return ultimaSituacao
@@ -29,12 +33,17 @@ function mensagemDeConfirmacao(ultimaSituacao: boolean): string {
 }
 
 /**
- * Apresenta as situações do quiz e controla a navegação.
+ * Apresenta as situações do quiz e gerencia a interação do usuário.
  *
- * Ao escolher uma alternativa, a resposta é registrada, a escolha fica em
- * destaque por um instante e o quiz avança sozinho. Ao voltar para uma situação
- * já respondida (consulta), a alternativa registrada é apenas exibida: as
- * alternativas ficam bloqueadas e o avanço é feito pelo botão PRÓXIMO.
+ * Durante o preenchimento, registra a alternativa escolhida, destaca
+ * temporariamente a seleção e avança automaticamente após a confirmação.
+ *
+ * Na consulta de uma tentativa já respondida, exibe a alternativa
+ * registrada sem permitir novas respostas, mantendo a navegação manual
+ * por meio dos botões de anterior e próximo.
+ *
+ * Também controla o progresso da tentativa e o foco do título da situação
+ * para garantir uma navegação acessível.
  */
 export function QuizPage({
     tentativa,
