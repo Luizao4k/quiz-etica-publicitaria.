@@ -1,6 +1,17 @@
-# Quiz de Ética Publicitária
+# Quiz Oráculo da Ética Publicitária
 
-Aplicação web de perguntas e respostas sobre ética publicitária, desenvolvida com React e TypeScript. O projeto busca organizar as situações apresentadas ao usuário e identificar seu perfil predominante com base nas escolhas realizadas durante o questionário.
+**Versão 1.1.0**
+
+Produto de divulgação científica do Observatório de Publicidade e Ética no Consumo (Opetic). É uma aplicação web, feita com React e TypeScript, que apresenta 13 situações sobre ética publicitária e revela o perfil profissional do participante a partir de suas escolhas.
+
+## Novidades da versão 1.1.0
+
+- Pontuação ponderada em algumas situações e regras de desempate: o resultado passa a ser sempre uma única carta.
+- Carta que vira ao passar o mouse ou ao toque, com o aviso "Toque para girar".
+- Referências teóricas exibidas ao passar o mouse, além de toque e teclado.
+- Ficha técnica, acessada pelo rodapé da tela de resultado.
+- Botão de reinício renomeado para **REFAZER O QUIZ**.
+- Scripts em Python para analisar probabilidades e simular participantes.
 
 ## Objetivo
 
@@ -14,13 +25,14 @@ O projeto também tem como objetivo aplicar boas práticas de desenvolvimento de
 - [x] Modelagem das entidades e contratos do domínio.
 - [x] Carregamento dos dados do questionário a partir de três arquivos JSON (perfis, referências teóricas e situações).
 - [x] Registro de respostas por identificador, imutáveis depois de registradas.
-- [x] Cálculo do resultado com suporte a empates entre perfis.
+- [x] Cálculo do resultado com pontuação ponderada e desempate.
 - [x] Testes automatizados da tentativa, dos casos de uso e do repositório.
 - [x] Implementação da interface do questionário, com a tela inicial e o botão INICIAR em destaque.
 - [x] Navegação entre as situações (avanço automático após a escolha e consulta de respostas anteriores) e indicador de progresso.
-- [x] Apresentação visual do resultado: carta virável com mão apontando (RF03), leitura complementar em acordeão (RF04) e balão de referências teóricas (RF05).
-- [x] Reinício imediato do questionário pelo botão REINICIAR, com nova randomização.
-- [x] Testes do fluxo completo da aplicação.
+- [x] Apresentação visual do resultado: carta virável (RF03), leitura complementar em acordeão (RF04) e balão de referências teóricas (RF05).
+- [x] Reinício imediato do questionário pelo botão REFAZER O QUIZ, com nova randomização.
+- [x] Ficha técnica com equipe e instituições.
+- [ ] Testes automatizados do fluxo completo da interface.
 - [ ] Publicação no subdomínio da OPETIC.
 
 > Os itens em aberto, e as validações que dependem de outras pessoas, estão detalhados em *Status do projeto*.
@@ -36,15 +48,44 @@ O questionário trabalha com quatro perfis:
 | `BALANCA` | Balança | Equilíbrio |
 | `ESPADA` | Espada | Justiça |
 
-O resultado é calculado a partir dos perfis associados às opções escolhidas pelo usuário. Em caso de empate, o sistema preserva todos os perfis empatados, evitando escolher arbitrariamente um único resultado.
+## Pontuação e desempate
+
+Cada resposta soma pontos ao perfil associado à alternativa (`perfilAlvo`). O valor padrão é 1 ponto, com estas exceções:
+
+| Situações | Perfis que recebem 2 pontos |
+|---|---|
+| `s1`, `s3` | Arco e Flecha |
+| `s6`, `s8`, `s13` | Espelho e Espada |
+
+As situações são identificadas pelo `id`, portanto o sorteio da ordem não altera a pontuação.
+
+Havendo empate na maior pontuação, o perfil final é definido pela tabela abaixo. Em alguns casos, ele não está entre os empatados.
+
+| Perfis empatados | Resultado |
+|---|---|
+| Arco e Flecha + Espelho | Arco e Flecha |
+| Arco e Flecha + Balança | Balança |
+| Arco e Flecha + Espada | Arco e Flecha |
+| Espelho + Balança | Espelho |
+| Espelho + Espada | Balança |
+| Balança + Espada | Espada |
+| Arco e Flecha + Espelho + Balança | Balança |
+| Arco e Flecha + Espelho + Espada | Balança |
+| Arco e Flecha + Balança + Espada | Balança |
+| Espelho + Balança + Espada | Espada |
+| Os quatro perfis | Balança |
+
+Essas regras ficam em `src/application/use_cases/CalcularResultado.ts`.
 
 ## Como o quiz funciona
 
 - **Início:** o botão INICIAR começa uma nova execução. A ordem das situações e das alternativas é sorteada a cada execução, sem alterar a pontuação.
 - **Responder:** ao escolher uma alternativa, a resposta é registrada, a escolha fica em destaque por um instante e o quiz avança sozinho para a próxima situação.
 - **Consultar:** o botão ANTERIOR volta às situações já respondidas. As respostas aparecem bloqueadas e o avanço é feito pelo botão PRÓXIMO. A consulta não altera as respostas nem o resultado.
-- **Resultado:** a carta do perfil identificado (ou as cartas dos perfis empatados) aparece de frente, com uma mão apontando que orienta o primeiro clique. Um clique vira a carta e revela o subtítulo, o resumo e o botão **LEIA MAIS SOBRE O SEU PERFIL**, que abre os dez tópicos complementares. As expressões com referência teórica ficam destacadas e, ao serem clicadas, mostram um balão com as obras.
-- **Reiniciar:** o botão REINICIAR, na tela de resultado, começa imediatamente uma nova execução, sem voltar à tela inicial e sem aproveitar respostas anteriores.
+- **Resultado:** a carta do perfil identificado aparece de frente. Com mouse, ela vira quando o ponteiro entra e volta quando ele sai; em telas de toque, vira a cada toque. O verso traz o subtítulo, o resumo e o botão **LEIA MAIS SOBRE O SEU PERFIL**, que abre os dez tópicos complementares.
+- **Referências:** as expressões destacadas mostram um balão com as obras, ao passar o mouse, tocar ou usar Enter/Espaço.
+- **Ficha técnica:** o botão **Por trás do Oráculo**, no rodapé do resultado, apresenta a equipe e as instituições. **VOLTAR AO RESULTADO** retorna sem perder as respostas.
+- **Refazer:** o botão REFAZER O QUIZ começa imediatamente uma nova execução, sem voltar à tela inicial e sem aproveitar respostas anteriores.
 
 ## Conteúdo do quiz (arquivos JSON)
 
@@ -107,8 +148,8 @@ src/
 │       └── QuizRepositoryJson.ts
 ├── presentation/
 │   ├── assets/
-│   ├── components/
-│   ├── pages/
+│   ├── components/    # CartaPerfil, TopicosPerfil, BalaoReferencias, Footer
+│   ├── pages/         # Início, Quiz, Resultado, Ficha Técnica
 │   └── styles/
 ├── App.tsx
 ├── App.css
@@ -118,7 +159,10 @@ src/
 tests/
 ├── application/
 ├── domain/
-└── infrastructure/
+├── infrastructure/
+├── configuracao_quiz.py
+├── analise_probabilidades.py
+└── simulacao_comportamental.py
 ```
 
 ### Responsabilidade das camadas
@@ -126,7 +170,7 @@ tests/
 - **Domain:** define os conceitos centrais do questionário e suas entidades. A `Tentativa` representa uma execução do quiz e concentra as regras de resposta e navegação: a resposta registrada não pode ser alterada, só se avança depois de responder, é possível voltar para consultar respostas anteriores e avançar a partir da última situação respondida encerra a tentativa. Os serviços `montarPerfil` e `montarDetalhe` associam a cada perfil apenas as suas referências e localizam, nos tópicos, as expressões que as possuem.
 - **Application:** implementa os casos de uso e serviços, como carregar o questionário, preparar a tentativa (com a randomização de situações e alternativas) e calcular o resultado.
 - **Infrastructure:** define o contrato `QuizRepository` e implementa o acesso aos dados, atualmente reunindo os três arquivos JSON de `src/data/` no formato do domínio.
-- **Presentation:** concentra a interface e a interação com o usuário. Na tela de resultado, `CartaPerfil` vira ao clique, `TopicosPerfil` mostra os tópicos com as expressões destacadas e o balão de referências, e `MaoApontando` é a dica do primeiro clique.
+- **Presentation:** concentra a interface e a interação com o usuário. Na tela de resultado, `CartaPerfil` controla o giro e o acordeão, `TopicosPerfil` destaca as expressões, `BalaoReferencias` lista as obras e `Footer` dá acesso à ficha técnica.
 
 Essa separação facilita a manutenção e permite substituir implementações de infraestrutura sem espalhar detalhes técnicos pelas regras da aplicação.
 
@@ -134,7 +178,8 @@ Essa separação facilita a manutenção e permite substituir implementações d
 
 Para executar o projeto localmente, é necessário ter instalado:
 
-- Node.js em uma versão compatível com o Vite utilizado pelo projeto.
+- Node.js 22.13 ou superior na linha 22, ou 24 em diante.
+- Python 3, apenas para os scripts de análise (opcional).
 - npm, normalmente instalado junto com o Node.js.
 - Git, caso queira clonar e versionar o repositório.
 
@@ -191,24 +236,49 @@ Os principais comportamentos verificados incluem:
 - Navegação: avançar somente depois de responder, voltar para consulta e encerrar na última situação.
 - Preparação da tentativa: todas as situações uma única vez, conteúdo preservado e dados originais intactos.
 - Cálculo da pontuação por perfil.
-- Tratamento de empates.
+- Pontuação ponderada e tratamento de empates.
 - Validação de referências a perfis inexistentes.
 - Carregamento dos dados do questionário e integridade dos arquivos JSON: identificadores únicos, dez tópicos por perfil, `perfilAlvo` válido e todas as referências associadas a uma expressão destacada.
 - Associação das referências às expressões dos tópicos: palavras inteiras, maiúsculas e minúsculas, ocorrências repetidas e sobreposição.
 
+## Análise de probabilidades e simulação
+
+As análises de probabilidades e simulações comportamentais são realizadas por meio do notebook Jupyter `Analise_.ipynb`.
+
+```bash
+jupyter notebook Analise_.ipynb
+```
+
+As configurações e os parâmetros utilizados nas análises e simulações são definidos no próprio notebook.
+
+Os perfis de comportamento utilizados nas simulações são hipóteses, não dados de participantes reais.
+
+> **Atenção:** os pesos e critérios de desempate utilizados nas análises devem ser considerados conforme a implementação atual de `CalcularResultado.ts`. Resultados de simulações não devem ser interpretados como dados reais de participantes.
+
 ## Status do projeto
 
-**Em desenvolvimento.**
+**Versão 1.1.0, em desenvolvimento.**
 
-O domínio, os casos de uso, o acesso aos dados e a interface principal (tela inicial, situações, resultado com carta virável, leitura complementar e referências teóricas) estão implementados. Os testes automatizados cobrem a tentativa, a pontuação, a preparação da tentativa, a montagem dos tópicos com referências e a integridade dos arquivos de conteúdo.
+O domínio, os casos de uso, o acesso aos dados e a interface (tela inicial, situações, resultado e ficha técnica) estão implementados. Os testes automatizados cobrem a tentativa, a pontuação, a preparação da tentativa, a montagem dos tópicos com referências e a integridade dos arquivos de conteúdo.
 
-Pendências da especificação (versão 1.3):
+Pendências:
 
-- Validar com o professor responsável a apresentação do resultado em caso de empate. Por enquanto, todos os perfis empatados na maior pontuação são exibidos.
-- Validar o conteúdo textual dos tópicos complementares e a associação das referências às expressões.
-- Definir como o link do quiz será incluído na navegação do site da OPETIC.
 - Combinar com a equipe do site os procedimentos de publicação e de atualização no subdomínio.
-- Cobrir o fluxo completo da interface com testes automatizados.
+
+
+## Equipe
+
+| Função | Integrantes |
+|---|---|
+| Coordenação Geral | Fábio Hansen |
+| Concepção, Pesquisa, Fundamentação e Conteúdo | Emilly Ananda Monteiro Fontineli, Gabriella Daud Quaresma Peres, Jordan Castro Damasceno, Laysse de Nazaré Oliveira de Sousa, Fábio Hansen |
+| Direção de Arte | Marcio de Oliveira Almeida Novelino |
+| Ilustrações | Heitor Maués Rodrigues |
+| Programação | Luiz Paulo Mesquita |
+| Revisão e Validação | Gabriella Daud Quaresma Peres |
+| Colaboração | Thaíssa Gabrielle Silva Caldas |
+
+**Realização:** Opetic. **Apoio:** Oficina de Criação da UFPA, Faculdade de Comunicação da UFPA, UFPA e CNPq.
 
 ## Licença
 

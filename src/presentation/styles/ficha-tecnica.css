@@ -1,0 +1,232 @@
+
+.ficha-tecnica-page {
+    min-height: 100vh;
+    width: 100%;
+    padding: 35px 20px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background:
+        radial-gradient(
+            circle at 15% 20%,
+            rgba(116, 34, 190, 0.35),
+            transparent 35%
+        ),
+        radial-gradient(
+            circle at 85% 80%,
+            rgba(88, 27, 150, 0.35),
+            transparent 35%
+        ),
+        #29265f;
+}
+
+.ficha-tecnica-container {
+    position: relative;
+
+    width: 100%;
+    max-width: 1150px;
+    min-height: 800px;
+
+    padding: 100px 7% 90px;
+
+    display: grid;
+    grid-template-columns: 230px 1fr;
+    gap: 70px;
+
+    background: #f8f8f8;
+    border-radius: 22px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+}
+
+/* INSTITUIÇÕES */
+
+.ficha-instituicoes {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 85px;
+}
+
+.ficha-instituicao {
+    width: 100%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 22px;
+
+    text-align: center;
+}
+
+.ficha-instituicao > span {
+    font-size: 14px;
+    color: #333;
+}
+
+.logo-instituicao {
+    display: block;
+
+    width: 150px;
+    max-width: 100%;
+    height: 75px;
+
+    object-fit: contain;
+}
+
+.logo-opetic {
+    width: 210px;
+    height: 85px;
+}
+
+/* CONTEÚDO */
+
+.ficha-conteudo {
+    display: flex;
+    flex-direction: column;
+    gap: 95px;
+}
+
+.ficha-apresentacao p {
+    margin: 0 0 14px;
+
+    color: #292929;
+    font-size: 18px;
+    line-height: 1.65;
+    text-align: justify;
+}
+
+/* EQUIPE */
+
+.ficha-equipe {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 55px;
+}
+
+.ficha-credito {
+    margin-bottom: 20px;
+}
+
+.ficha-credito h3 {
+    margin: 0 0 8px;
+
+    color: #292929;
+    font-size: 17px;
+    font-weight: 800;
+}
+
+.ficha-credito p {
+    margin: 0 0 4px;
+
+    color: #333;
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+/* BOTÃO VOLTAR */
+
+.ficha-voltar {
+    position: absolute;
+    bottom: 25px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    padding: 11px 22px;
+
+    border: none;
+    border-radius: 8px;
+
+    background: #302568;
+    color: #fff;
+
+    font-size: 12px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition:
+        background 0.25s ease,
+        transform 0.25s ease;
+}
+
+.ficha-voltar:hover {
+    background: #48378e;
+    transform: translate(-50%, -3px);
+}
+
+.ficha-voltar:focus-visible {
+    outline: 3px solid #f28c28;
+    outline-offset: 4px;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 850px) {
+    .ficha-tecnica-container {
+        grid-template-columns: 1fr;
+        gap: 45px;
+        padding: 55px 35px 90px;
+    }
+
+    .ficha-instituicoes {
+        flex-direction: row;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 35px;
+    }
+
+    .ficha-instituicao {
+        width: 180px;
+    }
+
+    .ficha-conteudo {
+        gap: 45px;
+    }
+}
+
+@media (max-width: 600px) {
+    .ficha-tecnica-page {
+        padding: 18px 12px;
+        align-items: flex-start;
+    }
+
+    .ficha-tecnica-container {
+        min-height: auto;
+        padding: 35px 22px 85px;
+        gap: 40px;
+    }
+
+    .ficha-equipe {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .ficha-apresentacao p {
+        font-size: 15px;
+        text-align: left;
+    }
+
+    .ficha-credito h3 {
+        font-size: 15px;
+    }
+
+    .ficha-credito p {
+        font-size: 14px;
+    }
+
+    .ficha-instituicoes {
+        gap: 25px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ficha-voltar {
+        transition: none;
+    }
+}

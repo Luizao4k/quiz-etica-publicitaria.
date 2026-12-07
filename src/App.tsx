@@ -1,3 +1,4 @@
+
 import { useCallback, useEffect, useState } from "react";
 
 import { CarregarQuiz } from "./application/use_cases/CarregarQuiz";
@@ -8,6 +9,7 @@ import { QuizRepositoryJson } from "./infrastructure/repositories/QuizRepository
 
 import type { Tentativa } from "./domain/entities/Tentativa";
 
+import { FichaTecnicaPage } from "./presentation/pages/FichaTecnicaPage";
 import { InicioPage } from "./presentation/pages/InicioPage";
 import { QuizPage } from "./presentation/pages/QuizPage";
 import { ResultadoPage } from "./presentation/pages/ResultadoPage";
@@ -19,19 +21,24 @@ const calcularResultado = new CalcularResultado();
 function App() {
   const [tentativa, setTentativa] = useState<Tentativa | null>(null);
 
-  // Cada troca de tela ou de situação começa no topo da página. Sem isso, o
-  // avanço automático deixaria o participante no meio da situação seguinte.
-  const posicao = !tentativa
-    ? "inicio"
-    : tentativa.finalizada
-      ? "resultado"
-      : tentativa.indiceAtual;
+  // Controla a exibição da página de ficha técnica.
+  const [mostrarFichaTecnica, setMostrarFichaTecnica] = useState(false);
+
+  // Cada troca de tela ou de situação começa no topo da página.
+  const posicao = mostrarFichaTecnica
+    ? "ficha-tecnica"
+    : !tentativa
+      ? "inicio"
+      : tentativa.finalizada
+        ? "resultado"
+        : tentativa.indiceAtual;
 
   useEffect(() => {
     window.scrollTo({ top: 0 });
   }, [posicao]);
 
   function iniciarQuiz() {
+    setMostrarFichaTecnica(false);
     setTentativa(prepararTentativa(carregarQuiz.executar()));
   }
 
@@ -51,6 +58,15 @@ function App() {
     setTentativa((atual) => (atual?.podeVoltar ? atual.voltar() : atual));
   }, []);
 
+  // Exibe a ficha técnica sem alterar a tentativa do participante.
+  if (mostrarFichaTecnica) {
+    return (
+      <FichaTecnicaPage
+        onVoltar={() => setMostrarFichaTecnica(false)}
+      />
+    );
+  }
+
   if (!tentativa) {
     return <InicioPage onIniciar={iniciarQuiz} />;
   }
@@ -60,7 +76,6 @@ function App() {
       tentativa.quiz.perfis,
       tentativa.quiz.situacoes,
       tentativa.opcoesSelecionadas(),
-
     );
 
     return (
@@ -68,6 +83,7 @@ function App() {
         quiz={tentativa.quiz}
         resultado={resultado}
         onReiniciar={iniciarQuiz}
+        onAbrirFichaTecnica={() => setMostrarFichaTecnica(true)}
       />
     );
   }

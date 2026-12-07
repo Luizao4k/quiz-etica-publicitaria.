@@ -39,6 +39,7 @@ export function CartaPerfil({
     imagemVerso,
 }: CartaPerfilProps) {
     const [virada, setVirada] = useState(false);
+    const [jaGirouPorToque, setJaGirouPorToque] = useState(false);
     const [acordeaoAberto, setAcordeaoAberto] = useState(false);
     const [referenciaAtiva, setReferenciaAtiva] =
         useState<ReferenciaAtiva | null>(null);
@@ -48,6 +49,7 @@ export function CartaPerfil({
 
     const painelAberto = virada && acordeaoAberto;
     const balaoAberto = referenciaAtiva !== null;
+
 
     // Inverte a carta automaticamente quando o ponteiro do mouse entra na área.
     function aoEntrar(evento: EventoDePonteiro<HTMLElement>) {
@@ -83,6 +85,7 @@ export function CartaPerfil({
         }
 
         setVirada((atual) => !atual);
+        setJaGirouPorToque(true);
         setReferenciaAtiva(null);
     }
 
@@ -191,28 +194,23 @@ export function CartaPerfil({
                             </div>
                         )}
 
-                        {!virada && (
+                        {!virada && !jaGirouPorToque && (
                             <div
-                                className="carta-mao"
+                                className="carta-indicador-rotacao"
                                 aria-hidden="true"
                             >
                                 <svg
-                                    className="mao-apontando"
                                     viewBox="0 0 24 24"
+                                    className="icone-rotacao"
                                     focusable="false"
                                 >
-                                    <circle
-                                        className="mao-onda"
-                                        cx="12"
-                                        cy="12"
-                                        r="9"
-                                    />
-
-                                    <path
-                                        className="mao-preenchimento"
-                                        d="M12 2a2 2 0 0 0-2 2v8.2l-1.3-1.3a2 2 0 0 0-2.8 2.8l4.5 4.5a4 4 0 0 0 2.8 1.2h1.3a4 4 0 0 0 4-4V9a2 2 0 0 0-4 0V4a2 2 0 0 0-2-2Z"
-                                    />
+                                    <path d="M20 7V3m0 4h-4" />
+                                    <path d="M20 7a8 8 0 0 0-14-2" />
+                                    <path d="M4 17v4m0-4h4" />
+                                    <path d="M4 17a8 8 0 0 0 14 2" />
                                 </svg>
+
+                                <span>Toque para girar</span>
                             </div>
                         )}
                     </div>
@@ -232,6 +230,8 @@ export function CartaPerfil({
                         />
 
                         <div className="carta-verso-conteudo">
+                            <h2>{perfil.subtitulo}</h2>
+
                             <p className="carta-descricao">
                                 {perfil.descricao}
                             </p>

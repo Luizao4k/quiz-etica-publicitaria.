@@ -1,0 +1,152 @@
+
+/* FOOTER */
+.quiz-footer {
+    width: 100%;
+    max-width: 600px;
+    margin: 30px auto 0;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+/* BOTÃO DA FICHA TÉCNICA */
+.footer-ficha {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    padding: 15px 20px;
+
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 14px;
+
+    color: #fff;
+    text-align: left;
+    cursor: pointer;
+
+    transition:
+        transform 0.3s ease,
+        background 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.footer-ficha:hover {
+    transform: translateY(-4px);
+    background: rgba(255, 255, 255, 0.14);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+}
+
+.footer-ficha:focus-visible {
+    outline: 3px solid #F28C28;
+    outline-offset: 4px;
+}
+
+/* IMAGEM */
+.footer-ficha-icone {
+    width: 80px;
+    height: 80px;
+    min-width: 80px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(242, 140, 40, 0.12);
+    border: 1px solid rgba(242, 140, 40, 0.5);
+    border-radius: 12px;
+
+    overflow: hidden;
+}
+
+.footer-ficha-icone img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 5px;
+
+    transition: transform 0.3s ease;
+}
+
+.footer-ficha:hover .footer-ficha-icone img {
+    transform: scale(1.12) rotate(5deg);
+}
+
+/* TEXTO */
+.footer-ficha-texto {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.footer-ficha-texto strong {
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.footer-ficha-texto small {
+    color: rgba(255, 255, 255, 0.75);
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+/* SETA */
+.footer-ficha-seta {
+    color: #F28C28;
+    font-size: 25px;
+    transition: transform 0.3s ease;
+}
+
+.footer-ficha:hover .footer-ficha-seta {
+    transform: translateX(5px);
+}
+
+/* CRÉDITOS */
+.footer-creditos {
+    margin: 5px 0 0;
+
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 11px;
+    text-align: center;
+}
+
+/* RESPONSIVIDADE */
+@media (max-width: 480px) {
+    .quiz-footer {
+        padding: 15px;
+        margin-top: 20px;
+    }
+
+    .footer-ficha {
+        padding: 12px;
+        gap: 10px;
+    }
+
+    .footer-ficha-icone {
+        width: 62px;
+        height: 62px;
+        min-width: 62px;
+    }
+
+    .footer-ficha-texto strong {
+        font-size: 13px;
+    }
+
+    .footer-ficha-texto small {
+        font-size: 11px;
+    }
+}
+
+/* ACESSIBILIDADE */
+@media (prefers-reduced-motion: reduce) {
+    .footer-ficha,
+    .footer-ficha-icone img,
+    .footer-ficha-seta {
+        transition: none;
+    }
+}

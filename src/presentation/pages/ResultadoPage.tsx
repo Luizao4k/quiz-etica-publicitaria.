@@ -2,9 +2,12 @@
 import type { Quiz } from "../../domain/entities/Quiz";
 import type { ResultadoQuiz } from "../../application/use_cases/CalcularResultado";
 
+import { Footer } from "../components/Footer";
+
 import { CartaPerfil } from "../components/CartaPerfil";
 
 import "../styles/resultado.css";
+import "../styles/footer.css";
 
 import cartaArcoEFlecha from "../assets/image/cartas/arco-e-flecha.webp";
 import cartaEspelho from "../assets/image/cartas/espelho.webp";
@@ -16,6 +19,7 @@ interface ResultadoPageProps {
     quiz: Quiz;
     resultado: ResultadoQuiz;
     onReiniciar: () => void;
+    onAbrirFichaTecnica: () => void;
 }
 
 const imagensCartas: Record<string, string> = {
@@ -40,6 +44,7 @@ export function ResultadoPage({
     quiz,
     resultado,
     onReiniciar,
+    onAbrirFichaTecnica,
 }: ResultadoPageProps) {
     const perfilIndicado = quiz.perfis.find((perfil) =>
         resultado.perfisMaisIndicados.some(
@@ -50,11 +55,6 @@ export function ResultadoPage({
     return (
         <main className="resultado-page">
             <section className="resultado-container">
-                <header className="resultado-header">
-                    <h1>
-                        {perfilIndicado?.subtitulo.toUpperCase()}
-                    </h1>
-                </header>
 
                 <div className="resultado-perfis">
                     {perfilIndicado && (
@@ -77,6 +77,9 @@ export function ResultadoPage({
                     </button>
                 </div>
             </section>
+            <Footer
+                onAbrirFichaTecnica={onAbrirFichaTecnica}
+            />
         </main>
     );
 }

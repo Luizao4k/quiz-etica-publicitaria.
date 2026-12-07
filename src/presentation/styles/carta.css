@@ -6,6 +6,25 @@
  */
 .carta {
   width: min(100%, 420px);
+  animation: carta-sinalizar-rotacao 1.4s ease-in-out 1;
+}
+
+@keyframes carta-sinalizar-rotacao {
+  0% {
+    transform: perspective(1200px) rotateY(0deg);
+  }
+
+  30% {
+    transform: perspective(1200px) rotateY(12deg);
+  }
+
+  60% {
+    transform: perspective(1200px) rotateY(-8deg);
+  }
+
+  100% {
+    transform: perspective(1200px) rotateY(0deg);
+  }
 }
 
 .carta-palco {
@@ -66,84 +85,6 @@
   text-align: center;
 }
 
-/* Mão apontando: orienta o primeiro clique na carta. */
-.carta-mao {
-  position: absolute;
-  right: 7cqw;
-  bottom: 17cqw;
-  z-index: 2;
-  width: 25cqw;
-  pointer-events: none;
-  filter: drop-shadow(0 3px 5px rgb(0 0 0 / 45%));
-  animation: carta-mao-toque 1.8s ease-in-out infinite;
-  display: none;
-}
-
-.mao-apontando {
-  width: 100%;
-  height: auto;
-  overflow: visible;
-}
-
-.mao-preenchimento {
-  fill: #f4f1ea;
-}
-
-.mao-contorno {
-  fill: none;
-  stroke: #2b1b4a;
-  stroke-width: 1.5;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.mao-onda {
-  fill: none;
-  stroke: #fff;
-  stroke-width: 0.7;
-  opacity: 0;
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: mao-onda 1.8s ease-out infinite;
-}
-
-@keyframes carta-mao-toque {
-
-  0%,
-  100% {
-    transform: translate(0, 0);
-  }
-
-  35% {
-    transform: translate(-1.2cqw, -2.4cqw);
-  }
-
-  55% {
-    transform: translate(-1.2cqw, -0.8cqw);
-  }
-
-  75% {
-    transform: translate(0, 0);
-  }
-}
-
-@keyframes mao-onda {
-
-  0%,
-  50% {
-    opacity: 0;
-    transform: scale(0.4);
-  }
-
-  55% {
-    opacity: 0.9;
-  }
-
-  100% {
-    opacity: 0;
-    transform: scale(2.2);
-  }
-}
 
 /* Verso: subtítulo, resumo e botão da leitura complementar. */
 .carta-verso-conteudo {
@@ -291,6 +232,7 @@
     line-height: 1.5;
   }
 }
+
 .carta-oculto {
   position: absolute;
   width: 1px;
@@ -474,26 +416,74 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-
+  .carta,
   .carta-giro,
   .carta-leia-mais,
   .carta-leia-mais-seta,
   .carta-acordeao,
   .carta-acordeao[data-aberto="true"] {
+    animation: none;
     transition: none;
   }
 
-  .carta-mao,
-  .mao-onda,
-  .balao {
-    animation: none;
+
+}
+
+
+@media (hover: none) and (pointer: coarse) {
+  .carta-indicador-rotacao {
+    position: absolute;
+    top: 70%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 5;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    padding: 10px 10px;
+    border-radius: 16px;
+
+    background: rgba(35, 29, 83, 0.45);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 12px;
+    font-weight: 600;
+    text-align: center;
+
+    pointer-events: none;
+    animation: indicador-pulsar 3s ease-in-out infinite;
+  }
+
+  .icone-rotacao {
+    width: 30px;
+    height: 30px;
+    fill: none;
+    stroke: #F28C28;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
   }
 }
 
-/* Indicador de toque: somente celulares e tablets. */
-@media (hover: none),
-(pointer: coarse) {
-  .carta-mao {
-    display: block;
+@keyframes indicador-pulsar {
+
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carta-indicador-rotacao {
+    animation: none;
   }
 }
