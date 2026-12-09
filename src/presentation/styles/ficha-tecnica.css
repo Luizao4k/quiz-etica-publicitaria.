@@ -8,18 +8,7 @@
     align-items: center;
     justify-content: center;
 
-    background:
-        radial-gradient(
-            circle at 15% 20%,
-            rgba(116, 34, 190, 0.35),
-            transparent 35%
-        ),
-        radial-gradient(
-            circle at 85% 80%,
-            rgba(88, 27, 150, 0.35),
-            transparent 35%
-        ),
-        #29265f;
+
 }
 
 .ficha-tecnica-container {
