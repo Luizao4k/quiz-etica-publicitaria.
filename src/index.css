@@ -1,11 +1,44 @@
-
 /*
- * Fundos globais da aplicação.
- * As imagens permanecem fixas durante a rolagem.
+ * Base global da aplicação: fontes, tokens de design, reset e fundo fixo.
+ * Os tokens abaixo são compartilhados por todos os arquivos de
+ * `presentation/styles`, evitando valores repetidos.
  */
 
+@font-face {
+  font-family: "TahomaQuiz";
+  src: url("./presentation/assets/font/tahoma.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "TahomaQuiz";
+  src: url("./presentation/assets/font/tahomabd.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
-  font-family: "TahomaQuiz", sans-serif;
+  /* Cores */
+  --cor-roxo: #312964;
+  --cor-laranja: #ee8222;
+  --cor-laranja-suave: #f28c28;
+  --cor-superficie: #f7f6f6;
+  --cor-borda: #e7e1ef;
+
+  /* Formas e sombras */
+  --raio-card: 20px;
+  --sombra-card: 0 12px 35px rgb(49 41 100 / 8%);
+
+  /* Tipografia */
+  --fonte-base: "TahomaQuiz", Tahoma, sans-serif;
+
+  /* Altura da tela: usa dvh quando disponível (barras dos navegadores móveis). */
+  --altura-tela: 100vh;
+
+  font-family: var(--fonte-base);
   color: #1f2937;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
@@ -14,31 +47,32 @@
   font-optical-sizing: auto;
 }
 
+@supports (height: 100dvh) {
+  :root {
+    --altura-tela: 100dvh;
+  }
+}
+
 * {
   box-sizing: border-box;
 }
 
 html {
   min-width: 320px;
-  min-height: 100%;
   -webkit-text-size-adjust: 100%;
 }
 
 body {
-  min-width: 320px;
-  min-height: 100vh;
   margin: 0;
-  font-family: "TahomaQuiz", sans-serif;
-  font-weight: 400;
 }
 
-/* Fundo roxo fixo */
+/* Fundo roxo fixo: a imagem permanece parada durante a rolagem. */
 body::before {
   content: "";
   position: fixed;
   inset: 0;
   z-index: -2;
-  background-color: #312964;
+  background-color: var(--cor-roxo);
   background-image: url("./presentation/assets/image/fundo-roxo.png");
   background-repeat: no-repeat;
   background-position: center;
@@ -70,35 +104,5 @@ svg {
 #root {
   position: relative;
   z-index: 0;
-  min-height: 100vh;
-}
-
-@font-face {
-  font-family: "TahomaQuiz";
-  src: url("./presentation/assets/font/tahoma.ttf") format("truetype");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "TahomaQuiz";
-  src: url("./presentation/assets/font/tahomabd.ttf") format("truetype");
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
-
-/* Telas largas com pouca altura */
-/* Celulares */
-@media (max-width: 600px) {
-  body::after {
-    background-position: center calc(
-      50% + 0.299 * min(
-        100vw - 40px,
-        100dvh - 40px,
-        850px
-      )
-    );
-  }
+  min-height: var(--altura-tela);
 }

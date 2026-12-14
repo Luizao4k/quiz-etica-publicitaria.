@@ -1,9 +1,12 @@
+/**
+ * Página de resultado.
+ * Define o painel com as cartas dos perfis e os botões de ação.
+ */
 
 .resultado-page {
-  min-height: 100vh;
-  min-height: 100dvh;
+  min-height: var(--altura-tela);
   padding: 32px 20px;
-  color: #312964;
+  color: var(--cor-roxo);
 }
 
 .resultado-container {
@@ -11,22 +14,11 @@
   max-width: 1100px;
   margin: 0 auto;
   padding: 32px 24px 40px;
-  background: #f7f6f6;
-  border: 1px solid #e7e1ef;
-  border-radius: 20px;
-  box-shadow: 0 12px 35px rgb(49 41 100 / 8%);
-}
 
-.resultado-header {
-  margin-bottom: 28px;
-  text-align: center;
-}
-
-.resultado-header h1 {
-  margin: 0;
-  font-size: 20px;
-  font-weight: 700;
-  letter-spacing: 0.02em;
+  background: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-card);
+  box-shadow: var(--sombra-card);
 }
 
 /* Cartas dos perfis */
@@ -41,57 +33,77 @@
 /* Área dos botões */
 .resultado-acoes {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  flex-wrap: wrap;
   gap: 12px;
   margin-top: 36px;
 }
 
 /* Aparência padronizada dos botões */
-.resultado-botao
-{
+.resultado-botao {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  box-sizing: border-box;
+
   min-width: 180px;
   min-height: 46px;
   padding: 12px 22px;
-  border: 2px solid #312964;
+
+  border: 2px solid var(--cor-roxo);
   border-radius: 8px;
-  background: #312964;
+  background: var(--cor-roxo);
   color: #fff;
-  font-family: "TahomaQuiz", sans-serif;
+
   font-size: 14px;
   font-weight: 700;
   line-height: 1.2;
   text-align: center;
   text-decoration: none;
-  cursor: pointer;
   touch-action: manipulation;
+
   transition:
     background-color 0.2s ease,
     color 0.2s ease,
     border-color 0.2s ease;
 }
 
-/* Efeito ao passar o mouse */
-.resultado-botao:hover
-{
+.resultado-botao:hover {
   background: #f4a340;
   border-color: #f4a340;
-  color: #312964;
+  color: var(--cor-roxo);
 }
 
-/* Destaque de foco */
-.resultado-botao:focus-visible
-{
-  outline: 3px solid #ee8222;
+.resultado-botao:focus-visible {
+  outline: 3px solid var(--cor-laranja);
   outline-offset: 3px;
 }
 
-/* Remove a margem individual do botão de reiniciar */
-.resultado-acoes .resultado-botao {
-  margin: 0;
+@media (max-width: 600px) {
+  .resultado-page {
+    padding: 16px 10px;
+  }
+
+  .resultado-container {
+    padding: 24px 14px 28px;
+    border-radius: 14px;
+  }
+
+  .resultado-botao {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .resultado-botao {
+    transition: none;
+  }
+}
+
+@media (min-height: 900px) {
+  .resultado-page {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
 }

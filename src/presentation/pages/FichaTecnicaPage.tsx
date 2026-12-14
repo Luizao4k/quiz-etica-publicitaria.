@@ -68,58 +68,56 @@ function Credito({ cargo, integrantes }: CreditoProps) {
 }
 
 export function FichaTecnicaPage({
-    onVoltar,
-}: FichaTecnicaPageProps) {
+        onVoltar,
+    }: FichaTecnicaPageProps) {
     return (
         <main className="ficha-tecnica-page">
 
             <section className="ficha-tecnica-container">
 
-                <div className="ficha-instituicoes">
+                
+        <div className="ficha-instituicoes">
 
-                    <div className="ficha-instituicoes">
+            <div className="ficha-instituicao">
+                <strong>Realização:</strong>
 
-                        <div className="ficha-instituicao">
-                            <strong>Realização:</strong>
+                <img
+                    src={logoOpetic}
+                    alt="OPETIC - Observatório de Publicidade e Ética no Consumo"
+                    className="logo-instituicao logo-opetic"
+                />
+            </div>
 
-                            <img
-                                src={logoOpetic}
-                                alt="OPETIC - Observatório de Publicidade e Ética no Consumo"
-                                className="logo-instituicao logo-opetic"
-                            />
-                        </div>
+            <div className="ficha-instituicao">
+                <strong>Apoio:</strong>
 
-                        <div className="ficha-instituicao">
-                            <strong>Apoio:</strong>
+                <img
+                    src={logoOficina}
+                    alt="Oficina de Criação da UFPA"
+                    className="logo-instituicao"
+                />
 
-                            <img
-                                src={logoOficina}
-                                alt="Oficina de Criação da UFPA"
-                                className="logo-instituicao"
-                            />
+                <img
+                    src={logoFacom}
+                    alt="Faculdade de Comunicação da UFPA"
+                    className="logo-instituicao"
+                />
 
-                            <img
-                                src={logoFacom}
-                                alt="Faculdade de Comunicação da UFPA"
-                                className="logo-instituicao"
-                            />
+                <img
+                    src={logoUfpa}
+                    alt="Universidade Federal do Pará"
+                    className="logo-instituicao"
+                />
 
-                            <img
-                                src={logoUfpa}
-                                alt="Universidade Federal do Pará"
-                                className="logo-instituicao"
-                            />
+                <img
+                    src={logoCnpq}
+                    alt="Conselho Nacional de Desenvolvimento Científico e Tecnológico"
+                    className="logo-instituicao"
+                />
+            </div>
 
-                            <img
-                                src={logoCnpq}
-                                alt="Conselho Nacional de Desenvolvimento Científico e Tecnológico"
-                                className="logo-instituicao"
-                            />
-                        </div>
+        </div>
 
-                    </div>
-
-                </div>
 
                 <div className="ficha-conteudo">
 

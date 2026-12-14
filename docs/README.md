@@ -11,4 +11,5 @@
 | [07. Desenvolvimento](07-desenvolvimento.md) | Programação | Instalação, comandos, testes e scripts |
 | [08. Publicação](08-publicacao.md) | Programação e equipe do site | Build, hospedagem e checklist |
 | [09. Catálogo de conteúdo](09-catalogo-de-conteudo.md) | Revisão | Situações, alternativas e referências |
+| [10. Coleta de dados](10-coleta-de-dados.md) | Programação e coordenação | Registro anônimo das participações no Supabase |
 | [Histórico de versões](CHANGELOG.md) | Todos | Mudanças por versão |

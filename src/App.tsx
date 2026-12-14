@@ -92,11 +92,6 @@ function App() {
     if (!tentativa?.finalizada || participacaoEnviada.current) {
       return;
     }
-    console.log("TESTE: efeito de registro executado", {
-      finalizada: tentativa?.finalizada,
-      participacaoEnviada: participacaoEnviada.current,
-    });
-
     participacaoEnviada.current = true;
 
     try {

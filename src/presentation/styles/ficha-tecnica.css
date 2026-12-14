@@ -1,221 +1,218 @@
+/**
+ * Página da ficha técnica.
+ * Layout em duas colunas (instituições e conteúdo) que se empilha em telas menores.
+ */
 
 .ficha-tecnica-page {
-    min-height: 100vh;
-    width: 100%;
-    padding: 35px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-
+  min-height: var(--altura-tela);
+  padding: 35px 20px;
 }
 
 .ficha-tecnica-container {
-    position: relative;
+  position: relative;
 
-    width: 100%;
-    max-width: 1150px;
-    min-height: 800px;
+  display: grid;
+  grid-template-columns: 230px minmax(0, 1fr);
+  gap: 70px;
 
-    padding: 100px 7% 90px;
+  width: 100%;
+  max-width: 1150px;
+  min-height: 800px;
+  padding: 100px 7% 90px;
 
-    display: grid;
-    grid-template-columns: 230px 1fr;
-    gap: 70px;
-
-    background: #f8f8f8;
-    border-radius: 22px;
-    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+  background: var(--cor-superficie);
+  border-radius: var(--raio-card);
+  box-shadow: 0 15px 40px rgb(0 0 0 / 15%);
 }
 
-/* INSTITUIÇÕES */
-
+/* Instituições */
 .ficha-instituicoes {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 85px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 85px;
 }
 
 .ficha-instituicao {
-    width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
 
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 22px;
-
-    text-align: center;
+  width: 100%;
+  text-align: center;
 }
 
 .ficha-instituicao > span {
-    font-size: 14px;
-    color: #333;
+  color: #333;
+  font-size: 14px;
 }
 
 .logo-instituicao {
-    display: block;
-
-    width: 150px;
-    max-width: 100%;
-    height: 75px;
-
-    object-fit: contain;
+  width: 150px;
+  max-width: 100%;
+  height: 75px;
+  object-fit: contain;
 }
 
 .logo-opetic {
-    width: 210px;
-    height: 85px;
+  width: 210px;
+  height: 85px;
 }
 
-/* CONTEÚDO */
-
+/* Conteúdo */
 .ficha-conteudo {
-    display: flex;
-    flex-direction: column;
-    gap: 95px;
+  display: flex;
+  flex-direction: column;
+  gap: 95px;
 }
 
 .ficha-apresentacao p {
-    margin: 0 0 14px;
-
-    color: #292929;
-    font-size: 18px;
-    line-height: 1.65;
-    text-align: justify;
+  margin: 0 0 14px;
+  color: #292929;
+  font-size: 18px;
+  line-height: 1.65;
+  text-align: justify;
 }
 
-/* EQUIPE */
-
+/* Equipe */
 .ficha-equipe {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 55px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 55px;
 }
 
 .ficha-credito {
-    margin-bottom: 20px;
+  margin-bottom: 20px;
 }
 
 .ficha-credito h3 {
-    margin: 0 0 8px;
-
-    color: #292929;
-    font-size: 17px;
-    font-weight: 800;
+  margin: 0 0 8px;
+  color: #292929;
+  font-size: 17px;
+  font-weight: 800;
 }
 
 .ficha-credito p {
-    margin: 0 0 4px;
-
-    color: #333;
-    font-size: 16px;
-    line-height: 1.5;
+  margin: 0 0 4px;
+  color: #333;
+  font-size: 16px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
 }
 
-/* BOTÃO VOLTAR */
-
+/* Botão voltar */
 .ficha-voltar {
-    position: absolute;
-    bottom: 25px;
-    left: 50%;
-    transform: translateX(-50%);
+  position: absolute;
+  bottom: 25px;
+  left: 50%;
+  transform: translateX(-50%);
 
-    display: flex;
-    align-items: center;
-    gap: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
 
-    padding: 11px 22px;
+  padding: 11px 22px;
 
-    border: none;
-    border-radius: 8px;
+  border: none;
+  border-radius: 8px;
+  background: var(--cor-roxo);
+  color: #fff;
 
-    background: #302568;
-    color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
 
-    font-size: 12px;
-    font-weight: 700;
-
-    cursor: pointer;
-
-    transition:
-        background 0.25s ease,
-        transform 0.25s ease;
+  transition:
+    background 0.25s ease,
+    transform 0.25s ease;
 }
 
 .ficha-voltar:hover {
-    background: #48378e;
-    transform: translate(-50%, -3px);
+  background: #48378e;
+  transform: translate(-50%, -3px);
 }
 
 .ficha-voltar:focus-visible {
-    outline: 3px solid #f28c28;
-    outline-offset: 4px;
+  outline: 3px solid var(--cor-laranja-suave);
+  outline-offset: 4px;
 }
 
-/* RESPONSIVIDADE */
-
 @media (max-width: 850px) {
-    .ficha-tecnica-container {
-        grid-template-columns: 1fr;
-        gap: 45px;
-        padding: 55px 35px 90px;
-    }
+  .ficha-tecnica-container {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 45px;
+    padding: 55px 35px 90px;
+  }
 
-    .ficha-instituicoes {
-        flex-direction: row;
-        justify-content: center;
-        flex-wrap: wrap;
-        gap: 35px;
-    }
+  .ficha-instituicoes {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 35px;
+  }
 
-    .ficha-instituicao {
-        width: 180px;
-    }
+  .ficha-instituicao {
+    width: 180px;
+  }
 
-    .ficha-conteudo {
-        gap: 45px;
-    }
+  .ficha-conteudo {
+    gap: 45px;
+  }
 }
 
 @media (max-width: 600px) {
-    .ficha-tecnica-page {
-        padding: 18px 12px;
-        align-items: flex-start;
-    }
+  .ficha-tecnica-page {
+    align-items: flex-start;
+    padding: 18px 12px;
+  }
 
-    .ficha-tecnica-container {
-        min-height: auto;
-        padding: 35px 22px 85px;
-        gap: 40px;
-    }
+  .ficha-tecnica-container {
+    gap: 40px;
+    min-height: auto;
+    padding: 35px 22px 85px;
+  }
 
-    .ficha-equipe {
-        grid-template-columns: 1fr;
-        gap: 0;
-    }
+  .ficha-instituicoes {
+    gap: 25px;
+  }
 
-    .ficha-apresentacao p {
-        font-size: 15px;
-        text-align: left;
-    }
+  .ficha-apresentacao p {
+    font-size: 15px;
+    text-align: left;
+  }
 
-    .ficha-credito h3 {
-        font-size: 15px;
-    }
+  .ficha-equipe {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
 
-    .ficha-credito p {
-        font-size: 14px;
-    }
+  .ficha-credito h3 {
+    font-size: 15px;
+  }
 
-    .ficha-instituicoes {
-        gap: 25px;
-    }
+  .ficha-credito p {
+    font-size: 14px;
+  }
+}
+
+/* Celulares muito estreitos (~320 px). */
+@media (max-width: 360px) {
+  .ficha-tecnica-page {
+    padding-inline: 8px;
+  }
+
+  .ficha-tecnica-container {
+    padding-inline: 16px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .ficha-voltar {
-        transition: none;
-    }
+  .ficha-voltar {
+    transition: none;
+  }
 }

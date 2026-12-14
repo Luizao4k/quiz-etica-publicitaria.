@@ -6,11 +6,11 @@
  */
 .carta {
   width: min(100%, 420px);
-  animation: carta-sinalizar-rotacao 1.4s ease-in-out 1;
 }
 
 @keyframes carta-sinalizar-rotacao {
-  0% {
+  0%,
+  100% {
     transform: perspective(1200px) rotateY(0deg);
   }
 
@@ -20,10 +20,6 @@
 
   60% {
     transform: perspective(1200px) rotateY(-8deg);
-  }
-
-  100% {
-    transform: perspective(1200px) rotateY(0deg);
   }
 }
 
@@ -51,8 +47,7 @@
   inset: 0;
   overflow: hidden;
   touch-action: manipulation;
-  /* Raio dos cantos das imagens das cartas (cerca de 7,7% da largura). */
-  border-radius: 33px;
+  /* Raio dos cantos das imagens das cartas (cerca de 7,9% da largura). */
   border-radius: 7.9cqw;
   box-shadow: 0 14px 34px rgb(20 12 52 / 32%);
   backface-visibility: hidden;
@@ -80,11 +75,67 @@
   height: 100%;
   place-items: center;
   padding: 20px;
-  background: #312964;
+  background: var(--cor-roxo);
   color: #fff;
   text-align: center;
 }
 
+/*
+ * Indicador "Toque para girar": só aparece quando o primeiro ponteiro do
+ * usuário foi toque ou caneta (ver `registrarTipoPonteiro`).
+ */
+.carta-indicador-rotacao {
+  display: none;
+}
+
+.icone-rotacao {
+  width: 30px;
+  height: 30px;
+  fill: none;
+  stroke: var(--cor-laranja-suave);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+:root:is([data-ponteiro="touch"], [data-ponteiro="pen"])
+  .carta-indicador-rotacao {
+  position: absolute;
+  top: 70%;
+  left: 50%;
+  z-index: 5;
+  transform: translate(-50%, -50%);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  padding: 10px;
+  border: 1px solid rgb(255 255 255 / 20%);
+  border-radius: 16px;
+  background: rgb(35 29 83 / 45%);
+
+  color: rgb(255 255 255 / 90%);
+  font-size: 12px;
+  font-weight: 600;
+  text-align: center;
+
+  pointer-events: none;
+  animation: indicador-pulsar 3s ease-in-out infinite;
+}
+
+@keyframes indicador-pulsar {
+  0%,
+  100% {
+    opacity: 0.60;
+  }
+
+  80% {
+    opacity: 1;
+  }
+}
 
 /* Verso: subtítulo, resumo e botão da leitura complementar. */
 .carta-verso-conteudo {
@@ -102,7 +153,6 @@
 .carta-verso-conteudo h2 {
   flex-shrink: 0;
   margin: 0;
-  font-size: 17px;
   font-size: max(16px, 5.6cqw);
   font-weight: 700;
   line-height: 1.25;
@@ -117,7 +167,7 @@
   height: 3px;
   margin: 3cqw auto 0;
   border-radius: 2px;
-  background: #ee8222;
+  background: var(--cor-laranja);
 }
 
 .carta-descricao {
@@ -135,24 +185,25 @@
   align-items: center;
   justify-content: center;
   gap: 2cqw;
+
   width: 100%;
   min-height: 46px;
   margin-top: auto;
   padding: 2.6cqw 3cqw;
-  border: 2px solid #ee8222;
+
+  border: 2px solid var(--cor-laranja);
   border-radius: 999px;
-  background: #ee8222;
+  background: var(--cor-laranja);
   box-shadow: 0 4px 0 rgb(0 0 0 / 28%);
-  color: #312964;
-  font: inherit;
-  font-size: 11px;
+  color: var(--cor-roxo);
+
   font-size: max(11px, 3.2cqw);
   font-weight: 700;
   letter-spacing: 0.01em;
   line-height: 1.2;
   text-align: center;
-  cursor: pointer;
   touch-action: manipulation;
+
   transition:
     background-color 150ms ease,
     border-color 150ms ease,
@@ -202,7 +253,6 @@
   }
 
   .carta-verso-conteudo h2 {
-    font-size: 15px;
     font-size: max(15px, 5.4cqw);
   }
 
@@ -214,42 +264,13 @@
   .carta-leia-mais {
     min-height: 44px;
     padding: 2.2cqw 3cqw;
-    font-size: 11px;
-    font-size: max(11px, 3.2cqw);
   }
-}
-
-.topico-texto {
-  margin: 0;
-  font-size: clamp(15px, 1.2vw, 17px);
-  line-height: 1.5;
-  overflow-wrap: anywhere;
-}
-
-@media (max-width: 768px) {
-  .topico-texto {
-    font-size: 14px;
-    line-height: 1.5;
-  }
-}
-
-.carta-oculto {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  margin: -1px;
-  padding: 0;
-  overflow: hidden;
-  border: 0;
-  clip-path: inset(50%);
-  white-space: nowrap;
 }
 
 /* Leitura complementar: acordeão com os dez tópicos, logo abaixo da carta. */
 .carta-acordeao {
   display: grid;
   grid-template-rows: 0fr;
-  margin-top: 0;
   scroll-margin-top: 24px;
   visibility: hidden;
   transition:
@@ -278,8 +299,8 @@
   border: 1px solid rgb(7 132 183 / 55%);
   border-radius: 18px;
   background: #2a2560;
-  color: #fff;
   box-shadow: 0 14px 34px rgb(20 12 52 / 28%);
+  color: #fff;
 }
 
 .topicos {
@@ -304,17 +325,23 @@
   margin-top: 1px;
   place-items: center;
   border-radius: 50%;
-  background: #ee8222;
-  color: #312964;
+  background: var(--cor-laranja);
+  color: var(--cor-roxo);
   font-size: 13px;
   font-weight: 700;
 }
 
+.topico-texto {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
 
 /* Expressões com referência teórica: destacadas e acionáveis. */
 .expressao {
   padding: 0 0.12em;
-  border-bottom: 2px solid #ee8222;
+  border-bottom: 2px solid var(--cor-laranja);
   border-radius: 3px 3px 0 0;
   background: rgb(238 130 34 / 30%);
   color: #ffe3c9;
@@ -330,8 +357,8 @@
 }
 
 .expressao[aria-expanded="true"] {
-  background: #ee8222;
-  color: #312964;
+  background: var(--cor-laranja);
+  color: var(--cor-roxo);
 }
 
 .expressao:focus-visible {
@@ -348,7 +375,7 @@
   border-radius: 12px;
   background: #fff;
   box-shadow: 0 8px 22px rgb(0 0 0 / 30%);
-  color: #312964;
+  color: var(--cor-roxo);
   font-size: 14px;
   line-height: 1.5;
   animation: balao-entrar 180ms ease-out;
@@ -381,7 +408,7 @@
   list-style: disc;
 }
 
-.balao-obras li+li {
+.balao-obras li + li {
   margin-top: 6px;
 }
 
@@ -405,6 +432,13 @@
   }
 }
 
+/* Em telas médias e grandes o texto dos tópicos cresce de forma fluida. */
+@media (min-width: 769px) {
+  .topico-texto {
+    font-size: clamp(15px, 1.2vw, 17px);
+  }
+}
+
 @media (max-width: 480px) {
   .carta-acordeao-conteudo {
     padding: 18px 14px 20px;
@@ -421,69 +455,11 @@
   .carta-leia-mais,
   .carta-leia-mais-seta,
   .carta-acordeao,
-  .carta-acordeao[data-aberto="true"] {
+  .carta-acordeao[data-aberto="true"],
+  .carta-indicador-rotacao,
+  .balao,
+  .expressao {
     animation: none;
     transition: none;
-  }
-
-
-}
-
-
-@media (hover: none) and (pointer: coarse) {
-  .carta-indicador-rotacao {
-    position: absolute;
-    top: 70%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    z-index: 5;
-
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-
-    padding: 10px 10px;
-    border-radius: 16px;
-
-    background: rgba(35, 29, 83, 0.45);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-
-    color: rgba(255, 255, 255, 0.9);
-    font-size: 12px;
-    font-weight: 600;
-    text-align: center;
-
-    pointer-events: none;
-    animation: indicador-pulsar 3s ease-in-out infinite;
-  }
-
-  .icone-rotacao {
-    width: 30px;
-    height: 30px;
-    fill: none;
-    stroke: #F28C28;
-    stroke-width: 1.8;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-  }
-}
-
-@keyframes indicador-pulsar {
-
-  0%,
-  100% {
-    opacity: 0.55;
-  }
-
-  50% {
-    opacity: 1;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .carta-indicador-rotacao {
-    animation: none;
   }
 }
